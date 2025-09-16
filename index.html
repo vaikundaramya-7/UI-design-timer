@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      background:#9de4f2;
+      font-family: Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+
+    .timer-card {
+      background:#0099aa;
+      border-radius:12px;
+      padding:20px;
+      width:340px;
+      text-align:center;
+      color:#fff;
+      position:relative;
+      box-shadow:0 8px 18px rgba(0,0,0,.2);
+    }
+
+    .label-top {
+      font-size:12px;
+      opacity:0.7;
+    }
+
+    .title {
+      margin:8px 0 20px;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .timer-display {
+      background:#fff;
+      border-radius:12px;
+      display:flex;
+      justify-content:space-around;
+      padding:18px 10px;
+      box-shadow:0 4px 10px rgba(0,0,0,.15);
+    }
+
+    .time-block {
+      text-align:center;
+    }
+
+    .time-block .value {
+      font-size:26px;
+      margin:0;
+      color:#222;
+    }
+
+    .time-block .text {
+      font-size:12px;
+      color:#777;
+    }
+
+    .play-btn {
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:#007aa0;
+      position:absolute;
+      left:50%;
+      bottom:-25px;
+      transform:translateX(-50%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow:0 6px 15px rgba(0,0,0,.25);
+    }
+
+    .play-btn:after {
+      content:"";
+      border-left:14px solid #fff;
+      border-top:9px solid transparent;
+      border-bottom:9px solid transparent;
+      margin-left:3px;
+    }
+
+    .delete-link {
+      margin-top:45px;
+      font-size:12px;
+      color:#bff6ff;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="timer-card">
+    <div class="label-top">TIMER</div>
+    <div class="title">Personal Project</div>
+
+    <div class="timer-display">
+      <div class="time-block">
+        <p class="value" id="days">00</p>
+        <div class="text">DAYS</div>
+      </div>
+      <div class="time-block">
+        <p class="value" id="hours">00</p>
+        <div class="text">HOURS</div>
+      </div>
+      <div class="time-block">
+        <p class="value" id="minutes">00</p>
+        <div class="text">MINUTES</div>
+      </div>
+      <div class="time-block">
+        <p class="value" id="seconds">00</p>
+        <div class="text">SECONDS</div>
+      </div>
+    </div>
+
+    <div class="play-btn"></div>
+    <div class="delete-link">DELETE PROJECT</div>
+  </div>
+
+  <script>
+    let target = Date.now() + (2*24*60*60*1000) + (13*60*60*1000) + (35*60*1000) + (15*1000);
+
+    function updateTimer(){
+      let now = Date.now();
+      let diff = target - now;
+
+      if(diff < 0) diff = 0;
+
+      let d = Math.floor(diff / (1000*60*60*24));
+      let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      let s = Math.floor((diff % (1000*60)) / 1000);
+
+      document.getElementById("days").textContent = d.toString().padStart(2,"0");
+      document.getElementById("hours").textContent = h.toString().padStart(2,"0");
+      document.getElementById("minutes").textContent = m.toString().padStart(2,"0");
+      document.getElementById("seconds").textContent = s.toString().padStart(2,"0");
+    }
+
+    setInterval(updateTimer,1000);
+    updateTimer();
+  </script>
+</body>
+</html>
